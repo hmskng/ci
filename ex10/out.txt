@@ -1,0 +1,78 @@
+
+CL-USER 1 >  ( load "C:\\Users\\ASUS\\Desktop\\ex10\\lisp\\area.lisp")
+; Loading text file C:\Users\ASUS\Desktop\ex10\lisp\area.lisp
+
+Enter Radius: 5
+
+Radius = 5.0
+Area = 78.5398163397448
+
+CL-USER 2 > ( load "C:\\Users\\ASUS\\Desktop\\ex10\\lisp\\calc.lisp")
+; Loading text file C:\Users\ASUS\Desktop\ex10\lisp\calc.lisp
+
+--- Calculator Menu ---
+1. Add
+2. Subtract
+3. Multiply
+4. Divide
+5. Exit
+  Enter choice: 1
+Enter two numbers: 3
+4
+Result = 7
+
+--- Calculator Menu ---
+1. Add
+2. Subtract
+3. Multiply
+4. Divide
+5. Exit
+Enter choice: 2
+Enter two numbers: 77
+22
+Result = 55
+
+--- Calculator Menu ---
+1. Add
+2. Subtract
+3. Multiply
+4. Divide
+5. Exit
+Enter choice: 3
+Enter two numbers: 44
+5
+Result = 220
+
+--- Calculator Menu ---
+1. Add
+2. Subtract
+3. Multiply
+4. Divide
+5. Exit
+Enter choice: 4
+Enter two numbers: 78
+6
+Result = 13
+
+--- Calculator Menu ---
+1. Add
+2. Subtract
+3. Multiply
+4. Divide
+5. Exit
+Enter choice: 5
+Exiting...
+#P"C:/Users/ASUS/Desktop/ex10/lisp/calc.lisp"
+
+CL-USER 3 >  ( load "C:\\Users\\ASUS\\Desktop\\ex10\\lisp\\vow.lisp" )
+; Loading text file C:\Users\ASUS\Desktop\ex10\lisp\vow.lisp
+Vowel count: 3
+#P"C:/Users/ASUS/Desktop/ex10/lisp/vow.lisp"
+
+CL-USER 4 >  ( load "C:\\Users\\ASUS\\Desktop\\ex10\\lisp\\vow.lisp")
+; Loading text file C:\Users\ASUS\Desktop\ex10\lisp\vow.lisp
+Enter a string: nishanth
+Number of vowels: 2
+#P"C:/Users/ASUS/Desktop/ex10/lisp/vow.lisp"
+
+CL-USER 5 > 

@@ -1,0 +1,337 @@
+Script started on Sat Apr 25 15:47:13 2026
+[23bcs103@mepcolinux ex9]$cat bayes.py
+# Default joint probability table
+default_table = {
+    ("b","e","a"): 0.01,
+    ("b","~e","a"): 0.08,
+    ("b","e","~a"): 0.001,
+    ("b","~e","~a"): 0.009,
+    ("~b","e","a"): 0.01,
+    ("~b","~e","a"): 0.09,
+    ("~b","e","~a"): 0.01,
+    ("~b","~e","~a"): 0.79
+}
+
+# Print table
+def print_table(table):
+    print("\n--- Current Joint Probability Table ---")
+    for (b,e,a), prob in table.items():
+        print(f"P({b},{e},{a}) = {prob}")
+    print("--------------------------------------\n")
+
+
+# Modify table
+def modify_table(table):
+    print("\nEnter new values (press Enter to keep old value):\n")
+    new_table = {}
+    for key in table:
+        b, e, a = key
+        inp = input(f"P({b},{e},{a}) = ")
+        if inp.strip() == "":
+            new_table[key] = table[key]
+        else:
+            new_table[key] = float(inp)
+    return new_table
+
+
+# Function with steps
+def get_prob(table, conditions, label):
+    total = 0
+    values = []
+
+    print(f"\n--- {label} ---")
+    print("Conditions:", conditions)
+
+    for (b,e,a), prob in table.items():
+        row = (b,e,a)
+        if all(x in row for x in conditions):
+            print(f"P{row} = {prob}")
+            values.append(prob)
+            total += prob
+
+    print("\nCalculation:")
+    print(" + ".join(map(str, values)), "=", total)
+
+    return total
+
+
+# ---- MAIN ----
+
+table = default_table
+
+# Show table first
+print_table(table)
+
+# Ask user to modify
+choice = input("Is this table OK? (y/n): ").lower()
+
+if choice == "n":
+    table = modify_table(table)
+    print("\nUpdated Table:")
+    print_table(table)
+
+
+# LOOP
+while True:
+    query = input("Enter query (P(a), P(a,b), P(a|b)) or 'exit': ").lower()
+
+    if query == "exit":
+        print("Exiting...")
+        break
+
+    query = query.replace("p(","").replace(")","")
+
+    # CONDITIONAL
+    if "|" in query:
+        left, right = query.split("|")
+        left = [x.strip() for x in left.split(",")]
+        right = list(set([x.strip() for x in right.split(",")]))
+
+        numerator = get_prob(table, left + right, "Numerator P(X,Y)")
+        denominator = get_prob(table, right, "Denominator P(Y)")
+
+        if denominator == 0:
+            print("\nInvalid (division by zero)")
+        else:
+            print(f"\nFinal Calculation: {numerator} / {denominator}")
+            print("Answer =", numerator / denominator)
+
+    # JOINT
+    else:
+        terms = [x.strip() for x in query.split(",")]
+        result = get_prob(table, terms, "Joint Probability")
+        print("\nAnswer =", result)
+
+    print("\n=====================================\n")
+[23bcs103@mepcolinux ex9]$python3 bayes.py
+
+--- Current Joint Probability Table ---
+P(b,e,a) = 0.01
+P(b,~e,a) = 0.08
+P(b,e,~a) = 0.001
+P(b,~e,~a) = 0.009
+P(~b,e,a) = 0.01
+P(~b,~e,a) = 0.09
+P(~b,e,~a) = 0.01
+P(~b,~e,~a) = 0.79
+--------------------------------------
+
+Is this table OK? (y/n): y
+Enter query (P(a), P(a,b), P(a|b)) or 'exit': p(a)
+
+--- Joint Probability ---
+Conditions: ['a']
+P('b', 'e', 'a') = 0.01
+P('b', '~e', 'a') = 0.08
+P('~b', 'e', 'a') = 0.01
+P('~b', '~e', 'a') = 0.09
+
+Calculation:
+0.01 + 0.08 + 0.01 + 0.09 = 0.19
+
+Answer = 0.19
+
+=====================================
+
+Enter query (P(a), P(a,b), P(a|b)) or 'exit': p(b)
+
+--- Joint Probability ---
+Conditions: ['b']
+P('b', 'e', 'a') = 0.01
+P('b', '~e', 'a') = 0.08
+P('b', 'e', '~a') = 0.001
+P('b', '~e', '~a') = 0.009
+
+Calculation:
+0.01 + 0.08 + 0.001 + 0.009 = 0.09999999999999999
+
+Answer = 0.09999999999999999
+
+=====================================
+
+Enter query (P(a), P(a,b), P(a|b)) or 'exit': p(a,b)
+
+--- Joint Probability ---
+Conditions: ['a', 'b']
+P('b', 'e', 'a') = 0.01
+P('b', '~e', 'a') = 0.08
+
+Calculation:
+0.01 + 0.08 = 0.09
+
+Answer = 0.09
+
+=====================================
+
+Enter query (P(a), P(a,b), P(a|b)) or 'exit': p(a|b)
+
+--- Numerator P(X,Y) ---
+Conditions: ['a', 'b']
+P('b', 'e', 'a') = 0.01
+P('b', '~e', 'a') = 0.08
+
+Calculation:
+0.01 + 0.08 = 0.09
+
+--- Denominator P(Y) ---
+Conditions: ['b']
+P('b', 'e', 'a') = 0.01
+P('b', '~e', 'a') = 0.08
+P('b', 'e', '~a') = 0.001
+P('b', '~e', '~a') = 0.009
+
+Calculation:
+0.01 + 0.08 + 0.001 + 0.009 = 0.09999999999999999
+
+Final Calculation: 0.09 / 0.09999999999999999
+Answer = 0.9
+
+=====================================
+
+Enter query (P(a), P(a,b), P(a|b)) or 'exit': exit
+Exiting...
+[23bcs103@mepcolinux ex9]$ls
+ball.py  bayes.py  ex9.prn  join.py  normal.py	plane.py
+[23bcs103@mepcolinux ex9]$python3 ball.py
+Enter white balls in Bag A: 2
+Enter black balls in Bag A: 1
+Enter white balls in Bag B: 2
+Enter black balls in Bag B: 1
+
+INPUT VALUES
+Bag A: 2 white, 1 black
+Bag B: 2 white, 1 black
+
+STEP 1: Total balls
+Total in A = 3
+Total in B after transfer = 4
+
+CASE 1: Pick WHITE from A
+P(White from A) = 2/3
+After adding white to B:
+White in B = 3
+Black in B = 1
+P(Black from B | White moved) = 1/4
+Contribution = (2/3) * (1/4)
+= 2/12
+
+CASE 2: Pick BLACK from A
+P(Black from A) = 1/3
+After adding black to B:
+White in B = 2
+Black in B = 2
+P(Black from B | Black moved) = 2/4
+Contribution = (1/3) * (2/4)
+= 2/12
+
+STEP 3: Add both cases
+Total = 2/12 + 2/12
+= 4/12
+
+STEP 4: Simplify using GCD
+GCD(4, 12) = 4
+
+FINAL ANSWER = 1/3
+[23bcs103@mepcolinux ex9]$cat ball.py
+from math import gcd
+
+# Take input
+WA = int(input("Enter white balls in Bag A: "))
+BA = int(input("Enter black balls in Bag A: "))
+WB = int(input("Enter white balls in Bag B: "))
+BB = int(input("Enter black balls in Bag B: "))
+
+print("\nINPUT VALUES")
+print(f"Bag A: {WA} white, {BA} black")
+print(f"Bag B: {WB} white, {BB} black")
+print()
+
+# Step 1: totals
+total_A = WA + BA
+total_B_after = WB + BB + 1
+
+print("STEP 1: Total balls")
+print(f"Total in A = {total_A}")
+print(f"Total in B after transfer = {total_B_after}")
+print()
+
+# Case 1: pick white
+print("CASE 1: Pick WHITE from A")
+print(f"P(White from A) = {WA}/{total_A}")
+
+print("After adding white to B:")
+print(f"White in B = {WB + 1}")
+print(f"Black in B = {BB}")
+
+print(f"P(Black from B | White moved) = {BB}/{total_B_after}")
+
+num1 = WA * BB
+den = total_A * total_B_after
+
+print(f"Contribution = ({WA}/{total_A}) * ({BB}/{total_B_after})")
+print(f"= {num1}/{den}")
+print()
+
+# Case 2: pick black
+print("CASE 2: Pick BLACK from A")
+print(f"P(Black from A) = {BA}/{total_A}")
+
+print("After adding black to B:")
+print(f"White in B = {WB}")
+print(f"Black in B = {BB + 1}")
+
+print(f"P(Black from B | Black moved) = {BB + 1}/{total_B_after}")
+
+num2 = BA * (BB + 1)
+
+print(f"Contribution = ({BA}/{total_A}) * ({BB + 1}/{total_B_after})")
+print(f"= {num2}/{den}")
+print()
+
+# Final addition
+print("STEP 3: Add both cases")
+numerator = num1 + num2
+denominator = den
+
+print(f"Total = {num1}/{den} + {num2}/{den}")
+print(f"= {numerator}/{denominator}")
+print()
+
+# Simplify
+print("STEP 4: Simplify using GCD")
+g = gcd(numerator, denominator)
+print(f"GCD({numerator}, {denominator}) = {g}")
+
+numerator //= g
+denominator //= g
+
+print(f"\nFINAL ANSWER = {numerator}/{denominator}")
+[23bcs103@mepcolinux ex9]$ls
+ball.py  bayes.py  ex9.prn  join.py  normal.py	plane.py
+[23bcs103@mepcolinux ex9]$cat plane.py
+def nthPerson(n: int):
+     if n==1:
+         return 1
+     else:
+         return 0.5
+while True:
+    print("1)input\n2)exit")
+    choice=int(input("Enter the choice:"))
+    if choice==1:
+        n=int(input("Enter the nth person no:"))
+        print(nthPerson(n))
+    else:
+        break
+[23bcs103@mepcolinux ex9]$python3 plane.py
+1)input
+2)exit
+Enter the choice:1
+Enter the nth person no:10
+0.5
+1)input
+2)exit
+Enter the choice:2
+[23bcs103@mepcolinux ex9]$exit
+exit
+
+Script done on Sat Apr 25 15:49:17 2026

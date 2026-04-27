@@ -1,0 +1,21 @@
+?- 
+|    show_menu.
+--- PIZZA HUT MENU ---
+Margherita : Rs.200
+Pepperoni : Rs.350
+Veggie_Supreme : Rs.300
+true.
+
+?- add_item("paneer_special",450).
+Item added!
+true.
+
+?- generate_bill(['Margherita','Veggie_Supreme']).
+--- YOUR BILL ---
+TOTAL AMOUNT: Rs.500
+true.
+
+?- item('Pepperoni',Price).
+Price = 350.
+
+?- 

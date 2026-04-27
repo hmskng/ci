@@ -1,0 +1,31 @@
+
+:- dynamic item/2.
+
+% Initial Menu
+item('Margherita', 200).
+item('Pepperoni', 350).
+item('Veggie_Supreme', 300).
+
+% 1. Add new item
+add_item(Name, Price) :- assertz(item(Name, Price)), write('Item added!'), nl.
+
+% 2. Show Menu
+show_menu :- 
+    writeln('--- PIZZA HUT MENU ---'),
+    item(Name, Price), 
+    format('~w : Rs.~d~n', [Name, Price]), fail.
+show_menu.
+
+% 3. Generate Bill
+% Usage: generate_bill(['Margherita', 'Pepperoni']).
+generate_bill(OrderList) :-
+    writeln('--- YOUR BILL ---'),
+    calculate_total(OrderList, Total),
+    format('TOTAL AMOUNT: Rs.~d~n', [Total]).
+
+calculate_total([], 0).
+calculate_total([H|T], Total) :-
+    item(H, Price),
+    calculate_total(T, SubTotal),
+    Total is Price + SubTotal.
+

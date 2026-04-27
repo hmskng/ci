@@ -1,0 +1,15 @@
+% Who are the children of Mahatma? (Press ';' to see the next child)
+father(mahatma, Child).
+
+% Who is the mother of Harilal?
+mother(Mother, harilal).
+
+% Who is the grandfather of Arun?
+grandfather(GP, arun).
+
+% Are Rami and Manuben siblings? (Returns true or false)
+sibling(rami, manuben).
+
+% Who is the father of Rajmohan?
+father(Father, rajmohan).
+

@@ -1,0 +1,83 @@
+male(karamchand_gandhi).
+male(mahatma_gandhi).
+male(harilal_gandhi).
+male(manilal_gandhi).
+male(ramdas_gandhi).
+male(devdas_gandhi).
+male(rasiklal_gandhi).
+male(arun_gandhi).
+male(kanu_gandhi).
+male(ram_chandar_gandhi).
+male(rajmohan_gandhi).
+male(gopal_krishna_gandhi).
+
+female(putlibai).
+female(kasturba_gandhi).
+female(gulab_gandhi).
+female(rami_gandhi).
+female(manuben_gandhi).
+female(sushila_gandhi).
+female(sita_gandhi).
+female(nirmala_gandhi).
+female(sumitra_gandhi).
+female(usha_gandhi).
+female(lakshmi_gandhi).
+female(tara_gandhi).
+
+parent(karamchand_gandhi, mahatma_gandhi).
+parent(putlibai, mahatma_gandhi).
+
+parent(mahatma_gandhi, harilal_gandhi).
+parent(kasturba_gandhi, harilal_gandhi).
+parent(mahatma_gandhi, manilal_gandhi).
+parent(kasturba_gandhi, manilal_gandhi).
+parent(mahatma_gandhi, ramdas_gandhi).
+parent(kasturba_gandhi, ramdas_gandhi).
+parent(mahatma_gandhi, devdas_gandhi).
+parent(kasturba_gandhi, devdas_gandhi).
+
+parent(harilal_gandhi, rami_gandhi).
+parent(gulab_gandhi, rami_gandhi).
+parent(harilal_gandhi, rasiklal_gandhi).
+parent(gulab_gandhi, rasiklal_gandhi).
+parent(harilal_gandhi, manuben_gandhi).
+parent(gulab_gandhi, manuben_gandhi).
+
+parent(manilal_gandhi, sita_gandhi).
+parent(sushila_gandhi, sita_gandhi).
+parent(manilal_gandhi, arun_gandhi).
+parent(sushila_gandhi, arun_gandhi).
+
+parent(arun_gandhi, nirmala_gandhi).
+parent(arun_gandhi, sumitra_gandhi).
+
+parent(kanu_gandhi, usha_gandhi).
+
+parent(ramdas_gandhi, lakshmi_gandhi).
+parent(ramdas_gandhi, tara_gandhi).
+parent(ramdas_gandhi, kanu_gandhi).
+
+parent(devdas_gandhi, rajmohan_gandhi).
+parent(devdas_gandhi, ram_chandar_gandhi).
+parent(devdas_gandhi, gopal_krishna_gandhi).
+
+father(X, Y) :- parent(X, Y), male(X).
+mother(X, Y) :- parent(X, Y), female(X).
+
+grandparent(X, Y) :- parent(X, Z), parent(Z, Y).
+grandfather(X, Y) :- grandparent(X, Y), male(X).
+grandmother(X, Y) :- grandparent(X, Y), female(X).
+
+sibling(X, Y) :- parent(Z, X), parent(Z, Y), X \= Y.
+brother(X, Y) :- sibling(X, Y), male(X).
+sister(X, Y) :- sibling(X, Y), female(X).
+
+ancestor(X, Y) :- parent(X, Y).
+ancestor(X, Y) :- parent(X, Z), ancestor(Z, Y).
+
+descendant(X, Y) :- ancestor(Y, X).
+
+uncle(X, Y) :- brother(X, Z), parent(Z, Y).
+aunt(X, Y) :- sister(X, Z), parent(Z, Y).
+
+cousin(X, Y) :- parent(PX, X), parent(PY, Y), sibling(PX, PY), X \= Y.

@@ -1,0 +1,33 @@
+% Parents: parent(Father, Mother, Child)
+parent(karamchand, putlibai, mahatma).
+
+parent(mahatma, kasturba, harilal).
+parent(mahatma, kasturba, manilal).
+parent(mahatma, kasturba, ramdas).
+parent(mahatma, kasturba, devdas).
+
+% Harilal's family
+parent(harilal, gulab, rami).
+parent(harilal, gulab, rasiklal).
+parent(harilal, gulab, manuben).
+
+% Manilal's family
+parent(manilal, sushila, arun).
+parent(manilal, sushila, sita).
+
+% Ramdas's family
+parent(ramdas, nirmala, sumitra).
+parent(ramdas, nirmala, kanu).
+
+% Devdas's family
+parent(devdas, laxmi, tara).
+parent(devdas, laxmi, ramchandra).
+parent(devdas, laxmi, rajmohan).
+parent(devdas, laxmi, gopalkrishna).
+
+% Rules
+father(F, C) :- parent(F, _, C).
+mother(M, C) :- parent(_, M, C).
+grandfather(G, C) :- father(G, X), parent(X, _, C).
+sibling(X, Y) :- parent(F, M, X), parent(F, M, Y), X \= Y.
+

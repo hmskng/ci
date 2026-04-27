@@ -1,0 +1,305 @@
+Script started on Wed Feb  4 16:12:56 2026
+[23bcs103@mepcolinux ex2]$cat pr2.py
+import heapq
+from collections import deque
+
+class Graph:
+    def __init__(self):
+        self.graph = {}
+
+    def add_node(self, node):
+        if node not in self.graph:
+            self.graph[node] = []
+            print(f"Node '{node}' added.")
+        else:
+            print("Error: Node already exists.")
+
+    def add_edge(self, node1, node2, weight=1):
+        if node1 in self.graph and node2 in self.graph:
+            self.graph[node1].append([node2, int(weight)])
+            self.graph[node2].append([node1, int(weight)])
+            print(f"Edge added: {node1} <-> {node2} (Weight: {weight})")
+        else:
+            print("Failure: One or both nodes not found.")
+
+    def display(self):
+        print("\n--- Current Graph (Adjacency List) ---")
+        for node, neighbors in self.graph.items():
+            print(f"{node}: {neighbors}")
+        print("--------------------------------------\n")
+
+    def a_star(self, start, goal, heuristics):
+        if start not in self.graph: return False
+        fringe = [(heuristics[start], 0, start, [start])]
+        visited = {}
+        print("Fringe:",start)
+        while fringe:
+            f, g, current, path = heapq.heappop(fringe)
+
+            if current in visited and visited[current] <= g:
+                continue
+            visited[current] = g
+            print("current visited:",current)
+            if current == goal:
+                print()
+                print(f"A* Path: {' -> '.join(path)} (Total Cost: {g})")
+                return True
+            print("Fringe after node visit:",end="")
+            for x,y,z,add in fringe:
+                print(f" {(y,z)}",end="")
+            print()
+            for neighbor, weight in self.graph[current]:
+                new_g = g + weight
+                new_f = new_g + heuristics.get(neighbor, 0)
+                heapq.heappush(fringe, (new_f, new_g, neighbor, path + [neighbor]))
+        print("Goal not reachable.")
+    def remove_edge(self, node1, node2):
+        if node1 in self.graph and node2 in self.graph:
+            # Filter out the neighbor from both adjacency lists
+            self.graph[node1] = [edge for edge in self.graph[node1] if edge[0] != node2]
+            self.graph[node2] = [edge for edge in self.graph[node2] if edge[0] != node1]
+            print(f"Edge removed: {node1} <-> {node2}")
+        else:
+            print("Failure: One or both nodes not found.")
+
+    def remove_node(self, node):
+        if node in self.graph:
+            for other_node in self.graph:
+                self.graph[other_node] = [edge for edge in self.graph[other_node] if edge[0] != node]
+            del self.graph[node]
+            print(f"Node '{node}' and all its connections removed.")
+        else:
+            print("Error: Node does not exist.")
+
+
+obj = Graph()
+print("Commands: 1:Add Node, 2:Add Edge,  3:A*, 4:Display, 5:Remove Node, 6:Remove Edge, 0:Exit")
+while True:
+    try:
+        op = int(input("\nEnter choice: "))
+        if op == 1:
+            obj.add_node(input("Enter node name: "))
+        elif op == 2:
+            n1, n2, w = input("Enter node1, node2, and weight: ").split()
+            obj.add_edge(n1, n2, w)
+        elif op == 3:
+            s, g = input("Enter start and goal: ").split()
+            h_map = {}
+            for node in obj.graph:
+                h_map[node] = int(input(f"Heuristic for {node}: "))
+            obj.a_star(s, g, h_map)
+        elif op == 4:
+            obj.display()
+        elif op == 5:
+            obj.remove_node(input("Enter node to remove: "))
+        elif op == 6:
+            n1, n2 = input("Enter node1 and node2 to remove edge: ").split()
+            obj.remove_edge(n1, n2)
+        elif op == 0:
+            break
+    except Exception as e:
+        print(f"Error: {e}. hPlease check your input format.")
+[23bcs103@mepcolinux ex2]$cat temp.txt
+[23bcs103@mepcolinux ex2]$python3 pr3.py
+Commands: 1:Add Node, 2:Add Edge,  3:A*, 4:Display, 5:Remove Node, 6:Remove Edge, 0:Exit
+
+Enter choice: 1
+Enter node name: s
+Node 's' added.
+
+Enter choice: 1
+Enter node name: a
+Node 'a' added.
+
+Enter choice: 1
+Enter node name: b
+Node 'b' added.
+
+Enter choice: 1
+Enter node name: c
+Node 'c' added.
+
+Enter choice: 1
+Enter node name: d
+Node 'd' added.
+
+Enter choice: `
+Error: invalid literal for int() with base 10: '`'. hPlease check your input format.
+
+Enter choice: 1
+Enter node name: e
+Node 'e' added.
+
+Enter choice: 1
+Enter node name: f
+Node 'f' added.
+
+Enter choice: 1
+Enter node name: g
+Node 'g' added.
+
+Enter choice: 1
+Enter node name: h
+Node 'h' added.
+
+Enter choice: 1
+Enter node name: i
+Node 'i' added.
+
+Enter choice: 1
+Enter node name: j
+Node 'j' added.
+
+Enter choice: 1
+Enter node name: k
+Node 'k' added.
+
+Enter choice: 2
+Enter node1, node2, and weight: s a 4
+Edge added: s <-> a (Weight: 4)
+
+Enter choice: 2
+Enter node1, node2, and weight: s b 10
+Edge added: s <-> b (Weight: 10)
+
+Enter choice: 2
+Enter node1, node2, and weight: a b 8
+Edge added: a <-> b (Weight: 8)
+
+Enter choice: 2
+Enter node1, node2, and weight: a d 5
+Edge added: a <-> d (Weight: 5)
+
+Enter choice: 2
+Enter node1, node2, and weight: b d 15
+Edge added: b <-> d (Weight: 15)
+
+Enter choice: 2
+Enter node1, node2, and weight: d c 8
+Edge added: d <-> c (Weight: 8)
+
+Enter choice: 2
+Enter node1, node2, and weight: s c 11
+Edge added: s <-> c (Weight: 11)
+
+Enter choice: 2
+Enter node1, node2, and weight: d c 8
+Edge added: d <-> c (Weight: 8)
+
+Enter choice: 2
+Enter node1, node2, and weight: d h 16
+Edge added: d <-> h (Weight: 16)
+
+Enter choice: 2
+Enter node1, node2, and weight: d i 20
+Edge added: d <-> i (Weight: 20)
+
+Enter choice: 2
+Enter node1, node2, and weight: h i 1
+Edge added: h <-> i (Weight: 1)
+
+Enter choice: 2
+Enter node1, node2, and weight: h j 2
+Edge added: h <-> j (Weight: 2)
+
+Enter choice: 2
+Enter node1, node2, and weight: i j 5
+Edge added: i <-> j (Weight: 5)
+
+Enter choice: 2
+Enter node1, node2, and weight: j k 7
+Edge added: j <-> k (Weight: 7)
+
+Enter choice: 2
+Enter node1, node2, and weight: i k 13
+Edge added: i <-> k (Weight: 13)
+
+Enter choice: 2
+Enter node1, node2, and weight: k g 16
+Edge added: k <-> g (Weight: 16)
+
+Enter choice: 2
+Enter node1, node2, and weight: i g 5
+Edge added: i <-> g (Weight: 5)
+
+Enter choice: 2
+Enter node1, node2, and weight: g e 19
+Edge added: g <-> e (Weight: 19)
+
+Enter choice: 2
+Enter node1, node2, and weight: f g 13
+Edge added: f <-> g (Weight: 13)
+
+Enter choice: 2
+Enter node1, node2, and weight: f c 2
+Edge added: f <-> c (Weight: 2)
+
+Enter choice: 2
+Enter node1, node2, and weight: s c 11
+Edge added: s <-> c (Weight: 11)
+
+Enter choice: 2
+Enter node1, node2, and weight: d c 8
+Edge added: d <-> c (Weight: 8)
+
+Enter choice: 2
+Enter node1, node2, and weight: d f 1
+Edge added: d <-> f (Weight: 1)
+
+Enter choice: 3
+Enter start and goal: 7
+Error: not enough values to unpack (expected 2, got 1). hPlease check your input format.
+
+Enter choice: 3
+Enter start and goal: s g
+Heuristic for s: 7
+Heuristic for a: 8
+Heuristic for b: 6
+Heuristic for c: 5
+Heuristic for d: 5
+Heuristic for e: 3
+Heuristic for f: 3
+Heuristic for g: 0
+Heuristic for h: 7
+Heuristic for i: 4
+Heuristic for j: 5
+Heuristic for k: 3
+Fringe: s
+current visited: s
+Fringe after node visit:
+
+Child of Current Node and f(n):('a', 12)('b', 16)('c', 16)('c', 16)
+
+current visited: a
+Fringe after node visit: (10, 'b') (11, 'c') (11, 'c')
+
+Child of Current Node and f(n):('s', 11)('b', 14)('d', 10)
+
+current visited: d
+Fringe after node visit: (8, 's') (10, 'b') (11, 'c') (11, 'c') (12, 'b')
+
+Child of Current Node and f(n):('a', 13)('b', 21)('c', 13)('c', 13)('h', 23)('i', 24)('c', 13)('f', 4)
+
+current visited: f
+Fringe after node visit: (8, 's') (10, 'b') (11, 'c') (11, 'c') (12, 'b') (14, 'a') (24, 'b') (17, 'c') (17, 'c') (25, 'h') (29, 'i') (17, 'c')
+
+Child of Current Node and f(n):('g', 13)('c', 7)('d', 6)
+
+current visited: b
+Fringe after node visit: (11, 'c') (11, 'c') (11, 'd') (12, 'c') (12, 'b') (14, 'a') (24, 'b') (17, 'c') (17, 'c') (25, 'h') (29, 'i') (17, 'c') (23, 'g')
+
+Child of Current Node and f(n):('s', 17)('a', 16)('d', 20)
+
+current visited: c
+Fringe after node visit: (11, 'c') (12, 'c') (11, 'd') (17, 'c') (12, 'b') (14, 'a') (18, 'a') (17, 'c') (25, 'd') (25, 'h') (29, 'i') (17, 'c') (23, 'g') (24, 'b') (20, 's')
+
+Child of Current Node and f(n):('d', 13)('s', 18)('d', 13)('f', 5)('s', 18)('d', 13)
+
+current visited: g
+
+A* Path: s -> a -> d -> f -> g (Total Cost: 23)
+
+[23bcs103@mepcolinux ex2]$exit
+exit
+
+Script done on Wed Feb  4 16:13:07 2026

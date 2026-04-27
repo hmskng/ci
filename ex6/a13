@@ -1,0 +1,19 @@
+parent(mahatma_gandhi, X).
+father(X, arun_gandhi).
+mother(X, rami_gandhi).
+sibling(harilal_gandhi, X).
+ brother(X, manilal_gandhi).
+  sister(X, rasiklal_gandhi).
+
+grandparent(mahatma_gandhi, X).
+grandfather(X, nirmala_gandhi).
+ ancestor(X, rajmohan_gandhi).
+  descendant(X, karamchand_gandhi).
+  uncle(X, arun_gandhi).
+  cousin(arun_gandhi, X).
+
+  cousin(X, Y).
+   sister(X, rasiklal_gandhi).
+   ?- sibling(harilal_gandhi, X). 
+   descendant(X, karamchand_gandhi).
+   parent(mahatma_gandhi, X).

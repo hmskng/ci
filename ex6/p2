@@ -1,0 +1,15 @@
+% Arithmetic
+add(X, Y, R) :- R is X + Y.
+sub(X, Y, R) :- R is X - Y.
+mul(X, Y, R) :- R is X * Y.
+
+% Set Operations
+% Union: Combine both lists and remove duplicates
+set_union(S1, S2, R) :- append(S1, S2, Temp), list_to_set(Temp, R).
+
+% Intersection: Elements present in both lists
+set_intersection(S1, S2, R) :- findall(X, (member(X, S1), member(X, S2)), R).
+
+% Difference: Elements in S1 but NOT in S2
+set_difference(S1, S2, R) :- findall(X, (member(X, S1), \+ member(X, S2)), R).
+

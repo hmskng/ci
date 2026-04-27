@@ -1,0 +1,12 @@
+u% To view all available pizzas
+show_menu.
+
+% To add a new pizza to the database
+add_item('Paneer_Special', 450).
+
+% To calculate the bill for specific items (Note: names must match the menu)
+generate_bill(['Margherita', 'Veggie_Supreme']).
+
+% To find the price of a specific item
+item('Pepperoni', Price).
+

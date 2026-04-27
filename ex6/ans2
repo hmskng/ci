@@ -1,0 +1,17 @@
+?- 
+|    add(5, 10, Result).
+Result = 15.
+
+?- mul(6, 7, Result).
+Result = 42.
+
+?- set_union([1,2,3], [3,4,5], Result).
+Result = [1, 2, 3, 4, 5].
+
+?- set_intersection([1,2,3], [2,3,4], Result).
+Result = [2, 3].
+
+?- set_difference([a,b,c], [b,c], Result).
+Result = [a].
+
+?- 

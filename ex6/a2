@@ -1,0 +1,16 @@
+
+% Arithmetic: Addition (5 + 10)
+add(5, 10, Result).
+
+% Arithmetic: Multiplication (6 * 7)
+mul(6, 7, Result).
+
+% Set Union: Combines [1,2,3] and [3,4,5] (result will be [1,2,3,4,5])
+set_union([1,2,3], [3,4,5], Result).
+
+% Set Intersection: Finds common elements (result will be [2,3])
+set_intersection([1,2,3], [2,3,4], Result).
+
+% Set Difference: Elements in the first list but not the second
+set_difference([a,b,c], [b,c], Result).
+

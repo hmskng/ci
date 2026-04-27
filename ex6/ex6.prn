@@ -1,0 +1,284 @@
+Script started on Wed Apr  8 14:20:05 2026
+[23bcs103@mepcolinux ex6]$cat p1
+
+:- dynamic item/2.
+
+% Initial Menu
+item('Margherita', 200).
+item('Pepperoni', 350).
+item('Veggie_Supreme', 300).
+
+% 1. Add new item
+add_item(Name, Price) :- assertz(item(Name, Price)), write('Item added!'), nl.
+
+% 2. Show Menu
+show_menu :- 
+    writeln('--- PIZZA HUT MENU ---'),
+    item(Name, Price), 
+    format('~w : Rs.~d~n', [Name, Price]), fail.
+show_menu.
+
+% 3. Generate Bill
+% Usage: generate_bill(['Margherita', 'Pepperoni']).
+generate_bill(OrderList) :-
+    writeln('--- YOUR BILL ---'),
+    calculate_total(OrderList, Total),
+    format('TOTAL AMOUNT: Rs.~d~n', [Total]).
+
+calculate_total([], 0).
+calculate_total([H|T], Total) :-
+    item(H, Price),
+    calculate_total(T, SubTotal),
+    Total is Price + SubTotal.
+
+[23bcs103@mepcolinux ex6]$cat a1
+u% To view all available pizzas
+show_menu.
+
+% To add a new pizza to the database
+add_item('Paneer_Special', 450).
+
+% To calculate the bill for specific items (Note: names must match the menu)
+generate_bill(['Margherita', 'Veggie_Supreme']).
+
+% To find the price of a specific item
+item('Pepperoni', Price).
+
+[23bcs103@mepcolinux ex6]$cat ans1
+?- 
+|    show_menu.
+--- PIZZA HUT MENU ---
+Margherita : Rs.200
+Pepperoni : Rs.350
+Veggie_Supreme : Rs.300
+true.
+
+?- add_item("paneer_special",450).
+Item added!
+true.
+
+?- generate_bill(['Margherita','Veggie_Supreme']).
+--- YOUR BILL ---
+TOTAL AMOUNT: Rs.500
+true.
+
+?- item('Pepperoni',Price).
+Price = 350.
+
+?- 
+[23bcs103@mepcolinux ex6]$ls
+a1  a13  a2  a3  ans1  ans2  ans3  ex6.prn  p1	p13  p2  p3
+[23bcs103@mepcolinux ex6]$cat p2
+% Arithmetic
+add(X, Y, R) :- R is X + Y.
+sub(X, Y, R) :- R is X - Y.
+mul(X, Y, R) :- R is X * Y.
+
+% Set Operations
+% Union: Combine both lists and remove duplicates
+set_union(S1, S2, R) :- append(S1, S2, Temp), list_to_set(Temp, R).
+
+% Intersection: Elements present in both lists
+set_intersection(S1, S2, R) :- findall(X, (member(X, S1), member(X, S2)), R).
+
+% Difference: Elements in S1 but NOT in S2
+set_difference(S1, S2, R) :- findall(X, (member(X, S1), \+ member(X, S2)), R).
+
+[23bcs103@mepcolinux ex6]$cat a2
+
+% Arithmetic: Addition (5 + 10)
+add(5, 10, Result).
+
+% Arithmetic: Multiplication (6 * 7)
+mul(6, 7, Result).
+
+% Set Union: Combines [1,2,3] and [3,4,5] (result will be [1,2,3,4,5])
+set_union([1,2,3], [3,4,5], Result).
+
+% Set Intersection: Finds common elements (result will be [2,3])
+set_intersection([1,2,3], [2,3,4], Result).
+
+% Set Difference: Elements in the first list but not the second
+set_difference([a,b,c], [b,c], Result).
+
+[23bcs103@mepcolinux ex6]$cat ans2
+?- 
+|    add(5, 10, Result).
+Result = 15.
+
+?- mul(6, 7, Result).
+Result = 42.
+
+?- set_union([1,2,3], [3,4,5], Result).
+Result = [1, 2, 3, 4, 5].
+
+?- set_intersection([1,2,3], [2,3,4], Result).
+Result = [2, 3].
+
+?- set_difference([a,b,c], [b,c], Result).
+Result = [a].
+
+?- 
+[23bcs103@mepcolinux ex6]$ls
+a1  a13  a2  a3  ans1  ans2  ans3  ex6.prn  p1	p13  p2  p3
+[23bcs103@mepcolinux ex6]$cat p13
+male(karamchand_gandhi).
+male(mahatma_gandhi).
+male(harilal_gandhi).
+male(manilal_gandhi).
+male(ramdas_gandhi).
+male(devdas_gandhi).
+male(rasiklal_gandhi).
+male(arun_gandhi).
+male(kanu_gandhi).
+male(ram_chandar_gandhi).
+male(rajmohan_gandhi).
+male(gopal_krishna_gandhi).
+
+female(putlibai).
+female(kasturba_gandhi).
+female(gulab_gandhi).
+female(rami_gandhi).
+female(manuben_gandhi).
+female(sushila_gandhi).
+female(sita_gandhi).
+female(nirmala_gandhi).
+female(sumitra_gandhi).
+female(usha_gandhi).
+female(lakshmi_gandhi).
+female(tara_gandhi).
+
+parent(karamchand_gandhi, mahatma_gandhi).
+parent(putlibai, mahatma_gandhi).
+
+parent(mahatma_gandhi, harilal_gandhi).
+parent(kasturba_gandhi, harilal_gandhi).
+parent(mahatma_gandhi, manilal_gandhi).
+parent(kasturba_gandhi, manilal_gandhi).
+parent(mahatma_gandhi, ramdas_gandhi).
+parent(kasturba_gandhi, ramdas_gandhi).
+parent(mahatma_gandhi, devdas_gandhi).
+parent(kasturba_gandhi, devdas_gandhi).
+
+parent(harilal_gandhi, rami_gandhi).
+parent(gulab_gandhi, rami_gandhi).
+parent(harilal_gandhi, rasiklal_gandhi).
+parent(gulab_gandhi, rasiklal_gandhi).
+parent(harilal_gandhi, manuben_gandhi).
+parent(gulab_gandhi, manuben_gandhi).
+
+parent(manilal_gandhi, sita_gandhi).
+parent(sushila_gandhi, sita_gandhi).
+parent(manilal_gandhi, arun_gandhi).
+parent(sushila_gandhi, arun_gandhi).
+
+parent(arun_gandhi, nirmala_gandhi).
+parent(arun_gandhi, sumitra_gandhi).
+
+parent(kanu_gandhi, usha_gandhi).
+
+parent(ramdas_gandhi, lakshmi_gandhi).
+parent(ramdas_gandhi, tara_gandhi).
+parent(ramdas_gandhi, kanu_gandhi).
+
+parent(devdas_gandhi, rajmohan_gandhi).
+parent(devdas_gandhi, ram_chandar_gandhi).
+parent(devdas_gandhi, gopal_krishna_gandhi).
+
+father(X, Y) :- parent(X, Y), male(X).
+mother(X, Y) :- parent(X, Y), female(X).
+
+grandparent(X, Y) :- parent(X, Z), parent(Z, Y).
+grandfather(X, Y) :- grandparent(X, Y), male(X).
+grandmother(X, Y) :- grandparent(X, Y), female(X).
+
+sibling(X, Y) :- parent(Z, X), parent(Z, Y), X \= Y.
+brother(X, Y) :- sibling(X, Y), male(X).
+sister(X, Y) :- sibling(X, Y), female(X).
+
+ancestor(X, Y) :- parent(X, Y).
+ancestor(X, Y) :- parent(X, Z), ancestor(Z, Y).
+
+descendant(X, Y) :- ancestor(Y, X).
+
+uncle(X, Y) :- brother(X, Z), parent(Z, Y).
+aunt(X, Y) :- sister(X, Z), parent(Z, Y).
+
+cousin(X, Y) :- parent(PX, X), parent(PY, Y), sibling(PX, PY), X \= Y.
+[23bcs103@mepcolinux ex6]$ls
+a1  a13  a2  a3  ans1  ans2  ans3  ex6.prn  p1	p13  p2  p3
+[23bcs103@mepcolinux ex6]$cat a13
+parent(mahatma_gandhi, X).
+father(X, arun_gandhi).
+mother(X, rami_gandhi).
+sibling(harilal_gandhi, X).
+ brother(X, manilal_gandhi).
+  sister(X, rasiklal_gandhi).
+
+grandparent(mahatma_gandhi, X).
+grandfather(X, nirmala_gandhi).
+ ancestor(X, rajmohan_gandhi).
+  descendant(X, karamchand_gandhi).
+  uncle(X, arun_gandhi).
+  cousin(arun_gandhi, X).
+
+  cousin(X, Y).
+   sister(X, rasiklal_gandhi).
+   ?- sibling(harilal_gandhi, X). 
+   descendant(X, karamchand_gandhi).
+   parent(mahatma_gandhi, X).
+[23bcs103@mepcolinux ex6]$cat ans3
+|    parent(mahatma_gandhi, X).
+father(X, arun_gandhi).
+mother(X, rami_gandhi).
+sibling(harilal_gandhi, X).
+ brother(X, manilal_gandhi).
+  sister(X, rasiklal_gandhi).
+X = harilal_gandhi .
+
+?- X = manilal_gandhi .
+
+?- X = gulab_gandhi.
+
+?- X = manilal_gandhi .
+
+?- X = harilal_gandhi .
+
+?- X = rami_gandhi .
+
+?- 
+|    grandparent(mahatma_gandhi, X).
+grandfather(X, nirmala_gandhi).
+ ancestor(X, rajmohan_gandhi).
+  descendant(X, karamchand_gandhi).
+  uncle(X, arun_gandhi).
+  cousin(arun_gandhi, X).
+
+  cousin(X, Y).
+   sister(X, rasiklal_gandhi).X = rami_gandhi .
+
+?- X = manilal_gandhi .
+
+?- X = devdas_gandhi .
+
+?- X = mahatma_gandhi .
+
+?- X = harilal_gandhi .
+
+?- X = rami_gandhi .
+
+?- |    X = rami_gandhi,
+Y = sita_gandhi .
+
+?- 
+|    sibling(harilal_gandhi, X).
+   descendant(X, karamchand_gandhi).
+   parent(mahatma_gandhi, X).X = manilal_gandhi .
+
+?- X = mahatma_gandhi .
+
+?- 
+[23bcs103@mepcolinux ex6]$exit
+exit
+
+Script done on Wed Apr  8 14:20:37 2026

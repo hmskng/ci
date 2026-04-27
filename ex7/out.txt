@@ -1,0 +1,99 @@
+[23bcs103@mepcolinux ex7]$python3 pr1.py
+--- Perceptron Training Program ---
+Enter initial weight w1: 0.3
+Enter initial weight w2: -0.2
+Enter initial bias: 0.4
+Enter learning rate: 0.2
+How many training samples will you enter? 4
+Enter number of epochs: -1 -1 -1
+Traceback (most recent call last):
+  File "pr1.py", line 62, in <module>
+    train_perceptron()
+  File "pr1.py", line 14, in train_perceptron
+    epochs = int(input("Enter number of epochs: "))
+ValueError: invalid literal for int() with base 10: '-1 -1 -1'
+[23bcs103@mepcolinux ex7]$python3 pr1.py
+--- Perceptron Training Program ---
+Enter initial weight w1: 0.3
+Enter initial weight w2: -0.2
+Enter initial bias: 0.4
+Enter learning rate: 0.2
+How many training samples will you enter? 4
+Enter number of epochs: 4
+
+Enter 4 samples in the format: x1 x2 target
+(Example: 1 -1 -1)
+Sample 1: -1 -1 -1
+Sample 2: -1 1 -1
+Sample 3: 1 -1 -1
+Sample 4: 1 1 1
+
+======================================================================
+Epoch  x1   x2   t    yin      y      w1       w2       bias
+----------------------------------------------------------------------
+1      -1   -1   -1   0.30     1      0.50     0.00     0.20
+1      -1   1    -1   -0.30    -1     0.50     0.00     0.20
+1      1    -1   -1   0.70     1      0.30     0.20     0.00
+1      1    1    1    0.50     1      0.30     0.20     0.00
+----------------------------------------------------------------------
+2      -1   -1   -1   -0.50    -1     0.30     0.20     0.00
+2      -1   1    -1   -0.10    -1     0.30     0.20     0.00
+2      1    -1   -1   0.10     1      0.10     0.40     -0.20
+2      1    1    1    0.30     1      0.10     0.40     -0.20
+----------------------------------------------------------------------
+3      -1   -1   -1   -0.70    -1     0.10     0.40     -0.20
+3      -1   1    -1   0.10     1      0.30     0.20     -0.40
+3      1    -1   -1   -0.30    -1     0.30     0.20     -0.40
+3      1    1    1    0.10     1      0.30     0.20     -0.40
+----------------------------------------------------------------------
+4      -1   -1   -1   -0.90    -1     0.30     0.20     -0.40
+4      -1   1    -1   -0.50    -1     0.30     0.20     -0.40
+4      1    -1   -1   -0.30    -1     0.30     0.20     -0.40
+4      1    1    1    0.10     1      0.30     0.20     -0.40
+----------------------------------------------------------------------
+
+--- Training Finished ---
+Test a case (x1 x2) or 'q' to quit: q
+[23bcs103@mepcolinux ex7]$python3 pr1.py
+--- Perceptron Training Program ---
+Enter initial weight w1: 0.5
+Enter initial weight w2: 0.2
+Enter initial bias: 0.1
+Enter learning rate: 0.2
+How many training samples will you enter? 4
+Enter number of epochs: 4
+
+Enter 4 samples in the format: x1 x2 target
+(Example: 1 -1 -1)
+Sample 1: -1 -1 -1
+Sample 2: -1 1 1
+Sample 3: 1 -1 1
+Sample 4: 1 1 1
+
+======================================================================
+Epoch  x1   x2   t    yin      y      w1       w2       bias
+----------------------------------------------------------------------
+1      -1   -1   -1   -0.60    -1     0.50     0.20     0.10
+1      -1   1    1    -0.20    -1     0.30     0.40     0.30
+1      1    -1   1    0.20     1      0.30     0.40     0.30
+1      1    1    1    1.00     1      0.30     0.40     0.30
+----------------------------------------------------------------------
+2      -1   -1   -1   -0.40    -1     0.30     0.40     0.30
+2      -1   1    1    0.40     1      0.30     0.40     0.30
+2      1    -1   1    0.20     1      0.30     0.40     0.30
+2      1    1    1    1.00     1      0.30     0.40     0.30
+----------------------------------------------------------------------
+3      -1   -1   -1   -0.40    -1     0.30     0.40     0.30
+3      -1   1    1    0.40     1      0.30     0.40     0.30
+3      1    -1   1    0.20     1      0.30     0.40     0.30
+3      1    1    1    1.00     1      0.30     0.40     0.30
+----------------------------------------------------------------------
+4      -1   -1   -1   -0.40    -1     0.30     0.40     0.30
+4      -1   1    1    0.40     1      0.30     0.40     0.30
+4      1    -1   1    0.20     1      0.30     0.40     0.30
+4      1    1    1    1.00     1      0.30     0.40     0.30
+----------------------------------------------------------------------
+
+--- Training Finished ---
+Test a case (x1 x2) or 'q' to quit: q
+[23bcs103@mepcolinux ex7]$
